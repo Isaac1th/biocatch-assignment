@@ -1,0 +1,189 @@
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brand: #1a56db;
+  --brand-dark: #1246b5;
+  --bg: #f0f4f8;
+  --surface: #ffffff;
+  --text: #1e2a3b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --success: #16a34a;
+  --error: #dc2626;
+  --warning: #d97706;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Layout ── */
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px;
+  width: 100%;
+  max-width: 440px;
+}
+.card.wide { max-width: 600px; }
+.card.narrow { max-width: 380px; }
+
+h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+.subtitle { color: var(--text-muted); margin-bottom: 24px; font-size: 0.9rem; }
+
+/* ── Logo ── */
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--brand);
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+/* ── Features list ── */
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0 28px;
+}
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.feature-icon { font-size: 1.1rem; }
+
+/* ── Form ── */
+.form { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+label { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+input {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+input:focus { border-color: var(--brand); }
+
+/* ── Buttons ── */
+.btn {
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--brand); color: #fff; width: 100%; margin-top: 4px; }
+.btn-primary:hover:not(:disabled) { background: var(--brand-dark); }
+.btn-secondary { background: var(--border); color: var(--text); width: 100%; }
+.btn-secondary:hover:not(:disabled) { background: #d4dbe5; }
+.btn-danger { background: var(--error); color: #fff; width: 100%; }
+.btn-danger:hover:not(:disabled) { background: #b91c1c; }
+.btn-back {
+  background: none; border: none; color: var(--brand);
+  font-size: 0.9rem; font-weight: 600; cursor: pointer; padding: 0;
+  margin-bottom: 8px;
+}
+
+/* ── Status messages ── */
+.status {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.status-loading { background: #eff6ff; color: var(--brand); }
+.status-success { background: #f0fdf4; color: var(--success); }
+.status-error   { background: #fef2f2; color: var(--error); }
+
+/* ── Page header ── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.user-badge {
+  background: #eff6ff;
+  color: var(--brand);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ── CSID banner ── */
+.csid-banner {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.csid-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.csid-value { font-size: 0.78rem; font-family: monospace; color: var(--brand); word-break: break-all; }
+
+/* ── Account rows ── */
+.accounts { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.account-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fafbfc;
+}
+.account-info { display: flex; flex-direction: column; gap: 2px; }
+.account-label { font-weight: 600; font-size: 0.9rem; }
+.account-id { font-size: 0.78rem; color: var(--text-muted); font-family: monospace; }
+.account-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.account-balance { font-weight: 700; font-size: 1rem; }
+.account-change.positive { font-size: 0.78rem; color: var(--success); }
+
+/* ── Actions row ── */
+.actions { display: flex; flex-direction: column; gap: 10px; }
+
+/* ── Score response ── */
+.score-response {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+.score-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.score-response pre {
+  font-size: 0.78rem;
+  font-family: monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--text);
+}
