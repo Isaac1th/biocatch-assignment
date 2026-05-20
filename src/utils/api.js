@@ -1,4 +1,4 @@
-const ZAPIER_URL = "https://hooks.zapier.com/hooks/catch/1888053/bgwofce/";
+const ZAPIER_URL = "/zapier/hooks/catch/1888053/bgwofce/";
 const IAM = "isaacadis1th@gmail.com";
 
 function generateUUID() {
