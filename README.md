@@ -1,4 +1,4 @@
-# BioCatch Take-Home — Web Integration Demo
+# Online Banking App
 
 A React + Vite application simulating an online banking user journey with BioCatch SDK integration and server-side API calls.
 
